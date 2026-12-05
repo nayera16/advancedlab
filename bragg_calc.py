@@ -1,11 +1,10 @@
-#Basic Bragg-law calculations for the selected 2-theta peaks.
+# Bragg-law calc for the selected 2 theta peaks.
 
 import math
 
+lam = 2.62
 
-WAVELENGTH_CM = 2.62
-
-PEAKS_BY_REDUCED_G_RANGE = {
+peaks_by_range = {
     "15-25 deg": [43, 65, 95, 120],
     "40-50 deg": [45, 60, 95, 112, 137],
     "70-80 deg": [25, 43, 57, 77, 100],
@@ -13,9 +12,7 @@ PEAKS_BY_REDUCED_G_RANGE = {
 
 
 def main() -> None:
-    print(f"Microwave wavelength: {WAVELENGTH_CM:.2f} cm\n")
-
-    for reduced_g_range, two_theta_peaks in PEAKS_BY_REDUCED_G_RANGE.items():
+    for reduced_g_range, two_theta_peaks in peaks_by_range.items():
         sine_values = [
             math.sin(math.radians(two_theta / 2.0))
             for two_theta in two_theta_peaks
@@ -31,8 +28,8 @@ def main() -> None:
         for two_theta, sine_theta in zip(two_theta_peaks, sine_values):
             theta = two_theta / 2.0
             sine_ratio = sine_theta / reference_sine
-            d_over_n = WAVELENGTH_CM / (2.0 * sine_theta)
-            q = (4.0 * math.pi / WAVELENGTH_CM) * sine_theta
+            d_over_n = lam / (2.0 * sine_theta)
+            q = (4.0 * math.pi / lam) * sine_theta
 
             print(
                 f"{two_theta:8.1f} {theta:8.1f} {sine_theta:12.4f} "
